@@ -18,7 +18,14 @@ experiment = """\
 """
 
 
-if __name__ == "__main__":
+def main():
+    """
+    >>> main()
+    Sample A1 - temperature: 37.5
+    Sample A1 - ph: 7.2
+    Sample A2 - temperature: 36.8
+    Sample A2 - ph: 6.9
+    """
     with io.StringIO(experiment) as f:
         tree = ET.parse(f)
         root = tree.getroot()
@@ -27,3 +34,9 @@ if __name__ == "__main__":
             sid = sample.get("id")
             for m in sample.findall("measurement"):
                 print(f"Sample {sid} - {m.get('type')}: {m.text}")
+
+
+if __name__ == "__main__":
+    import doctest
+
+    doctest.testmod()
